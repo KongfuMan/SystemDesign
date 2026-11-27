@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
     <groupId>com.webapps</groupId>
-    <artifactId>redis-patterns-demo</artifactId>
+    <artifactId>distributed-cache</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <properties>
         <java.version>17</java.version>

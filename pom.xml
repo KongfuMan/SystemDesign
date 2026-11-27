@@ -10,6 +10,6 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>redis-patterns-demo</module>
+        <module>distributed-cache</module>
     </modules>
 </project>

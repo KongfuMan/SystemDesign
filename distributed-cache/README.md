@@ -1,4 +1,4 @@
-# Redis Patterns Demo
+# Distributed Cache
 
 Spring Boot REST examples using the local three-node Redis Cluster:
 

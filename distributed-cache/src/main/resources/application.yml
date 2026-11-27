@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: redis-patterns-demo
+    name: distributed-cache
   data:
     redis:
       cluster:
