@@ -1,0 +1,174 @@
+services:
+  redis-1:
+    image: redis:7.4-alpine
+    command: redis-server --port 7001 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7001:7001"
+      - "17001:17001"
+    volumes:
+      - redis-1-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7001", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-2:
+    image: redis:7.4-alpine
+    command: redis-server --port 7002 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7002:7002"
+      - "17002:17002"
+    volumes:
+      - redis-2-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7002", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-3:
+    image: redis:7.4-alpine
+    command: redis-server --port 7003 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7003:7003"
+      - "17003:17003"
+    volumes:
+      - redis-3-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7003", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-4:
+    image: redis:7.4-alpine
+    command: redis-server --port 7004 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7004:7004"
+      - "17004:17004"
+    volumes:
+      - redis-4-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7004", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-5:
+    image: redis:7.4-alpine
+    command: redis-server --port 7005 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7005:7005"
+      - "17005:17005"
+    volumes:
+      - redis-5-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7005", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-6:
+    image: redis:7.4-alpine
+    command: redis-server --port 7006 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7006:7006"
+      - "17006:17006"
+    volumes:
+      - redis-6-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7006", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-7:
+    image: redis:7.4-alpine
+    command: redis-server --port 7007 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7007:7007"
+      - "17007:17007"
+    volumes:
+      - redis-7-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7007", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-8:
+    image: redis:7.4-alpine
+    command: redis-server --port 7008 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7008:7008"
+      - "17008:17008"
+    volumes:
+      - redis-8-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7008", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-9:
+    image: redis:7.4-alpine
+    command: redis-server --port 7009 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname
+    ports:
+      - "7009:7009"
+      - "17009:17009"
+    volumes:
+      - redis-9-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "7009", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  redis-cluster-init:
+    image: redis:7.4-alpine
+    depends_on:
+      redis-1:
+        condition: service_healthy
+      redis-2:
+        condition: service_healthy
+      redis-3:
+        condition: service_healthy
+      redis-4:
+        condition: service_healthy
+      redis-5:
+        condition: service_healthy
+      redis-6:
+        condition: service_healthy
+      redis-7:
+        condition: service_healthy
+      redis-8:
+        condition: service_healthy
+      redis-9:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        if ! redis-cli -h redis-1 -p 7001 cluster info | grep -q 'cluster_state:ok'; then
+          # With --cluster-replicas 2, nine nodes form three primaries and six replicas.
+          # The first three nodes are the primaries and receive slot ranges; the remaining
+          # nodes are assigned as two replicas per primary according to this input order.
+          redis-cli --cluster create \
+            redis-1:7001 redis-2:7002 redis-3:7003 \
+            redis-4:7004 redis-5:7005 redis-6:7006 \
+            redis-7:7007 redis-8:7008 redis-9:7009 \
+            --cluster-replicas 2 --cluster-yes
+        fi
+    restart: "no"
+
+volumes:
+  redis-1-data:
+  redis-2-data:
+  redis-3-data:
+  redis-4-data:
+  redis-5-data:
+  redis-6-data:
+  redis-7-data:
+  redis-8-data:
+  redis-9-data:
