@@ -39,29 +39,27 @@ reference: [redis use-case documentation](https://redis.io/docs/latest/develop/u
 
 Cache database reads with TTL-bounded staleness.
 
+> Some cache products, such as Redis and Memcached, are unaware of the underlying data persistence layer.
+They do not natively support read-through, write-through, or write-behind caching.
+The application is responsible for loading data on cache misses, updating cached entries, invalidating stale entries, and synchronizing writes with the underlying database.
+These caching patterns can still be implemented through application logic or additional middleware. <br/>
+
 | Cache-Aside       | Flow                                                    |
 |-------------------|---------------------------------------------------------|
 | Write: Invalidate | App writes DB -> invalidate cache -> returns.           |
 | Write: update     | App writes DB -> updates cache -> returns.              |
 | Read: backfill    | App read DB on cache miss -> backfill cache -> returns. |
 
-> Some cache products, such as Redis and Memcached, are unaware of the underlying data persistence layer.
-They do not natively support read-through, write-through, or write-behind caching.
-The application is responsible for loading data on cache misses, updating cached entries, invalidating stale entries, and synchronizing writes with the underlying database.
-These caching patterns can still be implemented through application logic or additional middleware. <br/>
+> In contrast, some distributed caching products, such as Hazelcast, Apache Ignite, Oracle Coherence, and Infinispan,
+provide native support for these caching patterns through pluggable persistence interfaces.
+**These products abstract persistence and synchronization logic away from the application**, allowing developers to interact with the caching layer through a unified interface.
+However, native support does not necessarily guarantee strong consistency, cross-system atomicity, or zero data loss during fail-over. <br/>
 
 | Patterns                  | Flow                                                                                                                                      |
 |---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
 | Write-through             | App writes cache -> cache synchronously propagates writes to DB  -> ACK to App.                                                           |
 | Write-behind (write-back) | App writes cache -> ACK to App -> cache asynchronously propagates writes to DB.                                                           |
 | Read-through              | App reads DB on cache miss -> ACK to App ->  backfill cache async. <br/> App reads DB on cache miss ->  backfill cache sync -> ACK to App |
-
-> In contrast, some distributed caching products, such as Hazelcast, Apache Ignite, Oracle Coherence, and Infinispan,
-provide native support for these caching patterns through pluggable persistence interfaces.
-**These products abstract persistence and synchronization logic away from the application**, allowing developers to interact with the caching layer through a unified interface.
-However, native support does not necessarily guarantee strong consistency, cross-system atomicity, or zero data loss during fail-over. <br/>
-
-
 
 #### Thundering Herd / Dog Piling
 
