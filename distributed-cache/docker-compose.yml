@@ -1,4 +1,11 @@
 services:
+  app:
+    image: system-design/distributed-cache:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["app"]
+
   redis-1:
     image: redis:7.4-alpine
     command: redis-server --port 7001 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes --cluster-announce-hostname localhost --cluster-preferred-endpoint-type hostname

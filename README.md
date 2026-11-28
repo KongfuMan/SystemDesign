@@ -2,6 +2,11 @@
 
 Hands-on examples for learning the components commonly used in distributed systems. Each module pairs concise design notes with runnable code, so the focus is not only on theory but also on implementation, behavior, and operational trade-offs.
 
+## Prerequisites
+
+- Docker
+- Postman
+
 ## Areas
 
 - Caching and distributed caching
