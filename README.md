@@ -23,6 +23,6 @@ Hands-on examples for learning the components commonly used in distributed syste
 | Module | Description |
 | --- | --- |
 | [distributed-cache](distributed-cache/) | Spring Boot examples for Redis Cluster patterns: TTL values, cache-aside, idempotency keys, fixed-window rate limiting, and distributed locks. |
-| [virtualizaiton](virtualizaiton/) | Spring Boot API that defines and starts QEMU virtual machines through libvirt. |
+| [virtualization](virtualization/) | Spring Boot API that defines and starts QEMU virtual machines through libvirt. |
 
 New examples should be added as Maven modules and listed above.

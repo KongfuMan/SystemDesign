@@ -8,4 +8,6 @@ libvirt:
   machine: ${LIBVIRT_MACHINE:virt}
   domain-type: ${LIBVIRT_DOMAIN_TYPE:hvf}
   native-library-path: ${LIBVIRT_NATIVE_LIBRARY_PATH:/opt/homebrew/lib}
-  cloud-init-directory: ${LIBVIRT_CLOUD_INIT_DIRECTORY:/Users/charles/.local/share/virtualizaiton/cloud-init}
+  cloud-init-directory: ${LIBVIRT_CLOUD_INIT_DIRECTORY:/Users/charles/.local/share/virtualization/cloud-init}
+  overlay-directory: ${LIBVIRT_OVERLAY_DIRECTORY:/Users/charles/.local/share/virtualization/vms}
+  storage-pool: ${LIBVIRT_STORAGE_POOL:virtualization-vms}

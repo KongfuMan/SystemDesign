@@ -11,6 +11,6 @@
 
     <modules>
         <module>distributed-cache</module>
-        <module>virtualizaiton</module>
+        <module>virtualization</module>
     </modules>
 </project>

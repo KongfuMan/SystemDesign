@@ -95,9 +95,14 @@ ZRANGE leaderboard start_index end_index WITHSCORES # returns the specified rang
 For horizontal scaling, partition by `playerId`
 - Retrieve top k players: K-way merge the shard-local top-k players.
 - Get rank of a specific player id:
-  - 1. query score of player -> fan out `ZCOUNT leaderboard <score> +inf` command to each node -> aggregate
-  - 2. Maintain mappings from score to # of players on one node -> query
-  - 3. (Optimal) Fenwick tree
+  1. query score of player -> fan out `ZCOUNT leaderboard <score> +inf` command to each node -> aggregate
+  2. Maintain mappings from score to # of players on one node -> query
+  3. (Optimal) Fenwick tree. (more lightweight but narrow scope than segment tree)
+
+            5
+1:2                 5           9
+1:2,      3:3       5:3       7:9       9:10 
+1:2, 2:1, 3:2, 4:1, 5:2, 6:0 ,7:1, 8:0, 9:1, 10:2
 
 
 #### Real-Time Counter

@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
     <groupId>com.webapps</groupId>
-    <artifactId>virtualizaiton</artifactId>
+    <artifactId>virtualization</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <properties>
         <java.version>17</java.version>
