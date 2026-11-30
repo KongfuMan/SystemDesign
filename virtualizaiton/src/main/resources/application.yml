@@ -1,0 +1,11 @@
+server:
+  port: 8092
+
+libvirt:
+  uri: ${LIBVIRT_URI:qemu:///session}
+  default-disk-image-path: ${LIBVIRT_DEFAULT_DISK_IMAGE_PATH:/Users/charles/Downloads/ubuntu-arm64.qcow2}
+  architecture: ${LIBVIRT_ARCHITECTURE:aarch64}
+  machine: ${LIBVIRT_MACHINE:virt}
+  domain-type: ${LIBVIRT_DOMAIN_TYPE:hvf}
+  native-library-path: ${LIBVIRT_NATIVE_LIBRARY_PATH:/opt/homebrew/lib}
+  cloud-init-directory: ${LIBVIRT_CLOUD_INIT_DIRECTORY:/Users/charles/.local/share/virtualizaiton/cloud-init}
